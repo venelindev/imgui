@@ -7203,6 +7203,9 @@ static bool ShouldWaitAutoFitFrames()
         if (!window->Active)
             continue;
 
+        if (window->ChildFlags & ImGuiChildFlags_AlwaysAutoResize)
+            continue;
+
         if (window->AutoFitFramesX > 0 || window->AutoFitFramesY > 0)
         {
             return true;
